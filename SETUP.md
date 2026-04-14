@@ -1,119 +1,205 @@
-# Setup — Come adottare il framework
+# Setup
 
-> Guida passo-passo per adottare il framework su un nuovo progetto. Pensata per non-tecnici: ogni passo è spiegato senza gergo. Claude esegue quasi tutto per te — il tuo compito è dirigere e decidere.
+L'approccio di Duet al setup segue lo stesso principio del framework: tu dirigi, Claude esegue. Non ti verrà chiesto di eseguire comandi nel terminale, di modificare file di configurazione, o di conoscere termini tecnici. Dedichi 10-15 minuti a una conversazione con Claude, e lui prepara tutto.
 
----
-
-## Prima di iniziare — di cosa hai bisogno
-
-**Sul tuo computer:**
-- Claude Code installato (l'app, o da terminale)
-- Un file Figma (può essere vuoto, lo popoleremo nel corso del lavoro)
-
-**Nel tuo progetto:**
-- Una cartella di progetto (esistente o nuova)
-- Node.js installato (se non sai se ce l'hai, Claude te lo verificherà)
-
-**Nel cervello:**
-- Sapere in che **fase** vuoi partire: esplorazione libera (EXPLORE), consolidamento di un DS esistente (EVOLVE), o produzione di un design già pronto (BUILD)
+Questa pagina spiega cosa aspettarti. L'appendice in fondo raccoglie i passaggi manuali equivalenti — utili se vuoi capire cosa accade sotto, o se preferisci procedere in autonomia.
 
 ---
 
-## Passo 1 — Scegli la fase di partenza
+## Cosa serve prima di iniziare
 
-| La tua situazione | Parti da |
-|-------------------|----------|
-| Ho un'idea, voglio provarla rapidamente | **EXPLORE** |
-| Ho un DS generico da brandizzare per un nuovo prodotto | **EVOLVE** |
-| Ho un design completo in Figma da implementare | **BUILD** |
-| Ho un progetto già avviato e voglio rebrandarlo | **EVOLVE** |
+### Una cartella di progetto
 
-**Non ricordi?** Leggi le [tre guide di fase](./docs/) e scegli la più adatta. O chiedi a Claude una volta partito.
+Se hai già un progetto (codice, file, una repository esistente), il setup di Duet si innesta lì dentro senza conflitti. Se parti da zero, va bene lo stesso: al primo scambio Claude ti chiederà di creare una cartella nuova.
 
----
+La cartella deve essere un posto stabile del tuo computer — non il Desktop, non Downloads. In genere `~/Documents/nome-progetto/` o `~/Projects/nome-progetto/` sono buone destinazioni.
 
-## Passo 2 — Copia i template nel tuo progetto
+### Claude Code
 
-Copia questi file dal repo del framework nella root del tuo progetto:
+È lo strumento con cui parlerai con Claude in questo progetto. Si installa una volta sola sul tuo computer. Se non sai se ce l'hai già, cerca "Claude Code" nelle tue applicazioni oppure chiedi a chi ti ha configurato il computer. Se non è presente, la guida di installazione ufficiale è su `claude.com/code` e offre tre modalità: app desktop, estensione per VS Code, o versione da terminale.
 
-```
-(framework)/templates/CLAUDE.md       →  (tuo progetto)/CLAUDE.md
-(framework)/templates/.claude/        →  (tuo progetto)/.claude/
-(framework)/scripts/check-tokens.mjs  →  (tuo progetto)/scripts/check-tokens.mjs
-(framework)/scripts/check-tokens.config.json  →  (tuo progetto)/scripts/check-tokens.config.json
-(framework)/docs/                     →  (tuo progetto)/docs/   (opzionale — le guide)
-```
+Una precisazione importante: Claude Code non è la stessa cosa di Claude via browser (`claude.ai`). Per il setup di Duet serve specificatamente Claude Code, perché deve poter leggere e scrivere file del tuo progetto. La versione browser non può farlo.
 
-**Se non vuoi farlo a mano:** apri Claude Code nella cartella del tuo progetto e dì:
-> "Copia i template dal framework che trovi in [percorso del framework] nella root di questo progetto."
+### Un file Figma (opzionale in questa fase)
 
-Claude lo fa per te.
+Se hai già il design system del progetto disegnato in Figma, tienilo a portata di mano — al momento opportuno Claude ti chiederà il link. Se non ce l'hai ancora, nessun problema: la procedura lo gestisce comunque. In fase EXPLORE il Figma nasce alla fine dell'esplorazione, non all'inizio; in fase EVOLVE o BUILD, Claude ti guiderà nel collegarne uno esistente o nel creare la cornice di partenza.
+
+### Cose che il tuo computer probabilmente ha già
+
+Node.js (l'ambiente che fa girare il linter e gli strumenti di sviluppo) e Git (il sistema che tiene traccia delle modifiche) sono quasi sempre già presenti su un Mac usato per lavoro di design o sviluppo. Se manca qualcosa, Claude lo rileva durante il setup e ti dice come procedere in linguaggio semplice.
 
 ---
 
-## Passo 3 — Personalizza CLAUDE.md
+## L'avvio — una singola frase
 
-Apri `CLAUDE.md` e cerca i segnaposto `{{...}}`. Sostituiscili con i valori del tuo progetto.
+Apri Claude Code nella cartella del progetto. Poi copia e incolla esattamente questa frase:
 
-**Se non sai come fare:** chiedi a Claude:
-> "Compila i segnaposto in CLAUDE.md. I dati del progetto sono questi: [nome], [descrizione breve]. Per Figma ho questo link: [link al tuo file Figma]. Per il resto, usa valori di default sensati e dimmi dopo cosa hai scelto."
+> "Voglio adottare il framework Duet in questo progetto. Guidami con domande in linguaggio semplice, fai tu ogni passo tecnico, parla sempre in italiano. Il repository di riferimento è https://github.com/Ale-ni/Duet."
 
-Claude compila e ti spiega cosa ha messo.
+Questa frase fa tre cose contemporaneamente: dice a Claude *cosa* fare (adottare Duet), *come* comportarsi (linguaggio semplice, operatore tecnico), e *dove* trovare i materiali sorgente (il repo GitHub). Da qui in avanti Claude prende il controllo dell'iniziativa.
 
-**Segnaposto importanti:**
-- `{{PROJECT_NAME}}` — nome del progetto
-- `{{FIGMA_FILE_KEY}}` — l'ID del tuo file Figma (Claude lo estrae dal link)
-- `{{FIGMA_DS_PAGE}}` — nome della pagina Design System in Figma (es. "Components")
-- `{{TOKEN_FILE}}` — il file dove saranno definiti i token (default: `src/lib/tokens.ts`)
-- `{{STACK}}` — lo stack tecnologico (default: Next.js + TypeScript + Tailwind v4)
+Un vantaggio pratico di questo approccio: non devi preparare risposte in anticipo. Claude porrà le domande una alla volta, aspettando ogni volta la tua risposta prima di procedere oltre. Se una domanda ti mette in difficoltà, puoi sempre rispondere "non so, aiutami a capire" — non è una lacuna da nascondere, è parte del dialogo.
 
 ---
 
-## Passo 4 — Dichiara la fase corrente
+## Le domande che Claude ti farà
 
-Apri `.claude/modes.md` e imposta `project_default_mode` sulla fase scelta al Passo 1.
+Tipicamente sono 3 o 4, nell'ordine che segue. Se la situazione lo richiede Claude chiede chiarimenti supplementari; se invece il progetto è semplice o ha valori chiaramente deducibili, alcune domande le risolve con default sensati che ti sottopone per conferma.
 
-Esempio:
-```yaml
-project_default_mode: explore
+### 1. Il nome del progetto
 
-active_scopes: []
-```
+Una parola, due al massimo. Serve per dare un'identità ai file di configurazione e per comparire nei riepiloghi che Claude genererà nelle sessioni future.
 
-Aggiungi una riga alla storia delle transizioni con la data di oggi:
-```
-2026-04-15 — (nuovo progetto) → default mode explore — setup iniziale
-```
+Esempi di risposta: "Ricettario", "Cantina", "MiaApp", "TrattoriaDigitale". Se non sai ancora quale sarà il nome definitivo, va bene anche "Progetto" o "Nuovo" — è una decisione che puoi rivedere in seguito chiedendo a Claude di rinominare i riferimenti.
 
-**Se non vuoi farlo a mano:** chiedi a Claude:
-> "Imposta il mode di default del progetto a [EXPLORE/EVOLVE/BUILD]."
+### 2. La fase di partenza
 
-**Nota sugli scope multipli:** per il setup iniziale lasciamo `active_scopes: []`. Più avanti, se lavorerai a obiettivi specifici con mode diversi dal default (es. esplorare una feature su prodotto maturo, hotfix urgente, refresh parziale del DS), chiederai a Claude di "aprire uno scope" e lui lo gestirà. Per i dettagli: `docs/advanced-scopes.md`.
+Questa è la domanda più importante del setup, perché determina le regole operative che Claude applicherà. Claude ti presenterà tre opzioni in linguaggio pratico:
 
----
+- *"Ho un'idea e voglio vederla funzionare rapidamente nel browser"* → la fase è **EXPLORE** (esplorazione veloce, kit di partenza predefinito, il codice è la lavagna)
+- *"Ho un design system generico o di partenza, e serve brandizzarlo per il nuovo prodotto"* → **EVOLVE** (consolidamento identità, architettura token a 3 livelli, Figma come fonte di verità)
+- *"Ho il design completo in Figma, serve implementarlo con fedeltà"* → **BUILD** (produzione, rigore massimo, audit Figma pre-PR obbligatorio)
 
-## Passo 5 — Compila il design system di riferimento
+Se esiti, rispondi *"Aiutami a decidere"*. Claude ti farà 2-3 domande supplementari (hai già un Figma completo? c'è un'identità di brand forte e stabile? cosa vorresti vedere prima di tutto?) e proporrà la fase che ritiene adatta, spiegandoti il perché e lasciandoti l'ultima parola.
 
-Apri `.claude/ds-reference.md`. Questo file descrive l'architettura del tuo DS — lo compilerai progressivamente, non tutto insieme.
+Questa scelta non è irreversibile. Un progetto può cambiare fase quando matura, e — grazie al modello degli scope — può anche avere più modalità operative attive contemporaneamente su branch diversi.
 
-**Se parti da EXPLORE con un kit iniziale generico:**
-Claude userà il kit predefinito (shadcn/ui + Tailwind v4). Non serve compilare nulla manualmente — Claude popola il file man mano che costruisci componenti.
+### 3. Il file Figma del progetto
 
-Chiedi a Claude:
-> "Allestisci il progetto con il kit iniziale di default (shadcn/ui + Tailwind v4). Quando finisci, aggiorna ds-reference.md con i token generati."
+Se ce l'hai, passa a Claude il link che vedi nella barra dell'indirizzo quando sei in Figma (quello che inizia con `figma.com/design/...`). Claude da lì estrae automaticamente l'identificativo del file e la pagina del design system.
 
-**Se parti da EVOLVE o BUILD con un DS esistente:**
-Devi dare a Claude la base di partenza. Opzioni:
-- Hai già un file token? Passalo a Claude: *"Guarda il file [percorso]. È il DS di partenza. Popolalo in ds-reference.md e allinealo con l'architettura a 3 livelli."*
-- Hai il DS in Figma? Passa il link a Claude: *"Il DS è in Figma a [link]. Leggilo e popola ds-reference.md con l'architettura a 3 livelli."*
+Se non ce l'hai ancora, dì semplicemente *"Non ho Figma al momento"*. In EXPLORE questa è la situazione normale: il Figma nasce alla fine dell'esplorazione attraverso un passaggio dedicato (il rito Code→Figma) che trasforma il prototipo in un file Figma completo di componenti, varianti e variabili. In EVOLVE o BUILD, Claude ti accompagnerà nel decidere se agganciare un file esistente o prepararne uno nuovo come parte del setup.
+
+### 4. Lo stack tecnico del progetto
+
+Duet è ottimizzato per Next.js + Tailwind v4 + shadcn/ui — è la combinazione che nel 2026 massimizza la qualità dell'output di Claude, perché è quella su cui ogni strumento AI è più addestrato. Se il tuo progetto usa questo stack (o è nuovo e stai decidendo ora cosa usare), Claude conferma il default e procede senza ulteriori domande.
+
+Se usi qualcosa di diverso (React puro, Vue, Svelte, Next.js di versioni precedenti, o un framework custom), dillo chiaramente: Claude adatta la configurazione mantenendo intatti i principi del framework (le 3 modalità, l'architettura token, le regole di comunicazione). Se non sai rispondere con certezza, rispondi *"Vedi tu cosa trovi nel progetto esistente"*. Claude legge i file già presenti e riconosce lo stack in uso.
 
 ---
 
-## Passo 6 — Installa il linter
+## Durante il setup — cosa Claude fa per te
 
-Il linter controlla che non ci siano valori scritti a mano. Si attiva prima di ogni commit.
+Mentre rispondi alle domande, Claude in parallelo esegue tutta la parte tecnica. Non devi saperlo per completare il setup, ma saperlo **a grandi linee** aiuta a non sentirti davanti a una scatola nera. Ecco cosa avviene:
 
-**Aggiungi al tuo `package.json`:**
+**Porta i template del framework nel tuo progetto.** Questo significa che alla radice della tua cartella comparirà un file chiamato `CLAUDE.md` (è il contratto operativo di Claude, lo consulta a ogni sessione) e una cartella chiamata `.claude/` che contiene i file di riferimento: la mappa del design system, la mappa degli ID Figma che si popolerà nel tempo, la dichiarazione della fase corrente e alcuni appunti tecnici.
+
+**Riempie i "vuoti" dei template con i dati del tuo progetto.** I template partono con segnaposto generici; Claude li sostituisce con le risposte che gli hai dato, in modo che ogni riferimento sia contestualizzato al tuo caso specifico.
+
+**Installa il controllo automatico di coerenza.** Duet include un meccanismo (chiamato "linter dei token") che prima di ogni modifica importante al progetto verifica che non ci siano valori visivi scritti a mano — ogni colore, font, raggio di arrotondamento deve passare dal design system. Claude lo configura con severità adeguata alla fase scelta: permissivo in EXPLORE, progressivamente più stretto in EVOLVE e BUILD.
+
+**Dichiara esplicitamente la fase corrente.** In un file dedicato (`modes.md` nella cartella `.claude/`) scrive con chiarezza qual è la modalità operativa di partenza. Questo file diventa la fonte di verità per capire "dove siamo" in ogni sessione futura — sia per te che per Claude.
+
+**Se hai fornito un Figma, testa la connessione.** Fa una lettura di prova (senza scrivere o modificare nulla) per verificare che il link funzioni e che il file sia raggiungibile. Se emerge un problema — un link errato, un file non condiviso, un permesso mancante — te lo segnala prima di procedere oltre, così non ti trovi a scoprirlo più avanti.
+
+Durante ciascun passaggio Claude ti aggiorna in linguaggio semplice: *"Sto portando i template nel progetto... fatto. Ora configuro il controllo di coerenza per la fase EXPLORE... fatto. Provo a leggere il tuo Figma... connessione ok, vedo 12 pagine e 47 componenti."* Claude non diventa mai muto — ti accompagna a ogni passo.
+
+---
+
+## Alla fine avrai
+
+Un progetto pronto a lavorare. Concretamente, questo si traduce in quattro cose che restano nel tuo progetto e che userai (direttamente o indirettamente) ogni volta che aprirai Claude:
+
+**Un file di regole operative (`CLAUDE.md`) nella radice del progetto.** Non lo devi leggere: è scritto per Claude, non per te. Ma se ti incuriosisce puoi aprirlo in un editor qualunque per dare un'occhiata — scoprirai che contiene le regole che guidano ogni sessione. L'importante è non modificarlo a mano: se vuoi cambiare una regola, diglielo a Claude che lo aggiorna lui.
+
+**Una cartella di riferimento (`.claude/`).** Contiene i file che Claude consulta come manuali: la mappa del tuo design system (token, font, palette), la mappa degli ID Figma (che inizia vuota e si popolerà man mano che lavorate sul design), la dichiarazione della fase corrente, e appunti operativi che maturano sessione dopo sessione. Anche qui: zona tecnica, non serve entrarci di persona.
+
+**Un controllo automatico attivo.** Da questo momento, prima di ogni salvataggio definitivo di modifiche al progetto (il "commit"), il linter dei token controllerà che non ci siano valori visivi hardcoded o altre violazioni delle regole del design system. Se ne trova, blocca il salvataggio e indica cosa correggere — in modo che il codice finale resti sempre coerente con Figma.
+
+**Un progetto riconosciuto dal framework.** Dalla prossima sessione in poi, quando aprirai Claude Code nella cartella del progetto, Claude leggerà automaticamente CLAUDE.md e `modes.md` e capirà subito in che contesto si trova: fase corrente, scope attivi, regole applicabili. Non dovrai rispiegarglielo ogni volta.
+
+---
+
+## La verifica — una sola domanda
+
+Dopo il setup non devi eseguire test tecnici, non devi controllare file a mano, non devi validare alcun comando. Fai a Claude una sola domanda:
+
+> "Facciamo il check: cosa hai configurato, in che mode siamo, cosa manca per iniziare a lavorare?"
+
+Claude ti risponde con un recap strutturato. Tipicamente suona così:
+
+> *"Il progetto [nome] è configurato per la fase [X]. Ho creato il file di regole (CLAUDE.md), la cartella di riferimento (.claude/), e il controllo automatico di coerenza. Il tuo Figma è connesso e leggibile: vedo [numero] pagine. Per iniziare a lavorare puoi chiedermi di [esempio contestuale adatto alla fase]. Non manca nulla di critico."*
+
+Se invece qualcosa è incompleto, Claude te lo dice esplicitamente, spiegando quale conseguenza pratica ne deriva e quali opzioni hai per risolverlo:
+
+> *"Configurazione ok ad eccezione di [punto]. Questo significa che [conseguenza pratica]. Per risolvere posso [proposta di soluzione]. Procediamo in questo modo?"*
+
+In entrambi i casi non c'è da decifrare il risultato — Claude ti porta direttamente alla prossima azione utile.
+
+---
+
+## Se qualcosa non torna
+
+### "Claude mi sta parlando in gergo tecnico"
+
+Diglielo esplicitamente, senza cortesia: *"Troppo tecnico, spiegamelo come se parlassi a un designer."* Claude deve sempre usare linguaggio accessibile quando interagisce con te — se non lo fa, è un'anomalia della sessione corrente, non un comportamento atteso. Il CLAUDE.md del progetto contiene regole molto precise su questo punto, e richiamarlo alla regola è parte del normale flusso di lavoro.
+
+### "Ho risposto male a una domanda e il setup è andato avanti"
+
+Non è un problema. Dì: *"Torna indietro, voglio cambiare la mia risposta sulla domanda [X]."* Claude riapre quella scelta, aggiorna la configurazione, e riprende da lì. Il setup non è un binario a senso unico — è una conversazione, e le conversazioni si correggono.
+
+### "Il setup sembra bloccato, Claude non mi parla da un po'"
+
+Se Claude non pone domande e non ti aggiorna per più di qualche minuto, probabilmente la sessione ha perso il filo. Chiudi Claude Code, riaprilo nella stessa cartella del progetto, e scrivi: *"Avevamo iniziato il setup di Duet. Ripartiamo verificando cosa c'è già e cosa manca."* Claude legge lo stato corrente del progetto, capisce a che punto eravate arrivati, e riprende da lì senza rifare ciò che è già fatto.
+
+### "Mi chiede conferma per operazioni che non capisco"
+
+Quando una domanda tecnica ti arriva oscura, la risposta giusta è sempre chiedere una riformulazione: *"Non capisco cosa mi stai chiedendo. Spiegamelo in termini di cosa cambia per me, poi ti rispondo."* Claude è addestrato a tradurre decisioni tecniche in conseguenze pratiche. Ad esempio, invece di chiederti *"vuoi attivare strict mode nel TypeScript?"* dovrebbe chiederti *"preferisci lavorare con controlli molto severi fin da subito (meno margine di errore ma più rigore) o con controlli più morbidi all'inizio (più libertà ma più rischio di errori invisibili)?"*
+
+### "Voglio capire cosa Claude sta facendo in un dato momento"
+
+Chiedi: *"Fammi un resoconto di tutto quello che hai fatto finora e perché."* Claude produce un riepilogo cronologico leggibile, con motivazioni. Questa è sempre una buona pratica prima di interrompere una sessione lunga, o prima di far vedere il lavoro a un collega, o semplicemente quando senti di aver perso il filo.
+
+### "Qualcosa che Claude ha fatto non mi piace, voglio annullarlo"
+
+Niente paura. Tutto ciò che Claude fa durante il setup è tracciato dal sistema di versioning del progetto (Git). Dì: *"Voglio annullare l'ultima modifica che hai fatto."* Claude spiega cosa verrebbe disfatto, ti chiede conferma, ed esegue il ripristino. Se vuoi tornare indietro di più passi, lo precisi: *"Annulla tutto quello che hai fatto nell'ultima mezz'ora."*
+
+---
+
+## Appendice — Setup manuale
+
+Per chi preferisce vedere i passaggi tecnici sottostanti, o procedere in autonomia senza la guida conversazionale di Claude, questa sezione descrive i passi equivalenti. Il risultato finale è identico a quello prodotto dal setup conversazionale.
+
+### Passo 1 — Copia i template nel tuo progetto
+
+Dal repository del framework (`https://github.com/Ale-ni/Duet`), copia nella radice del tuo progetto:
+- `templates/CLAUDE.md` → rinomina in `CLAUDE.md` (nella radice del progetto)
+- `templates/.claude/` → rinomina in `.claude/` (nella radice)
+- `scripts/check-tokens.mjs` → nella cartella `scripts/` del tuo progetto
+- `scripts/check-tokens.config.json` → nella cartella `scripts/`
+
+Opzionalmente, copia anche la cartella `docs/` se vuoi tenere le guide disponibili offline.
+
+### Passo 2 — Personalizza CLAUDE.md
+
+Apri `CLAUDE.md` e sostituisci tutti i segnaposto nel formato `{{NOME}}` con i valori del tuo progetto. I principali:
+
+| Segnaposto | Significato | Esempio |
+|-----------|-------------|---------|
+| `{{PROJECT_NAME}}` | Nome del progetto | `MiaApp` |
+| `{{FIGMA_FILE_KEY}}` | ID del file Figma (parte della URL tra `/design/` e il nome) | `aBcDeFgHiJkLmNoP` |
+| `{{FIGMA_DS_PAGE}}` | Nome della pagina Design System in Figma | `🧩 Components` |
+| `{{TOKEN_FILE}}` | File dove sono definiti i token | `src/lib/tokens.ts` |
+| `{{TOKEN_COLOR}}` | Prefisso token colori | `color.` |
+| `{{TOKEN_TYPE}}` | Prefisso token tipografici | `font.` |
+| `{{TOKEN_RADIUS}}` | Prefisso token raggi | `radius.` |
+| `{{TOKEN_BORDER}}` | Prefisso token bordi | `primitive.border.` |
+| `{{STACK}}` | Stack tecnologico | `Next.js 14 + TypeScript + Tailwind v4` |
+
+Per trovare l'ID del file Figma: apri Figma, guarda la barra dell'indirizzo, la parte tra `/design/` e il nome del file è l'ID.
+
+### Passo 3 — Dichiara la fase corrente
+
+Apri `.claude/modes.md`. Imposta `project_default_mode` sulla fase scelta (`explore`, `evolve`, o `build`). Lascia `active_scopes: []` inizialmente. Aggiungi una riga alla cronologia delle transizioni con la data di oggi e la motivazione del setup.
+
+### Passo 4 — Compila il design system di riferimento
+
+Apri `.claude/ds-reference.md`. Popola progressivamente le sezioni con i valori del tuo design system: mapping tra famiglie di font codice/Figma, tabella dei token tipografici, palette colori con ruoli semantici, valori dei componenti principali. Non serve compilarlo tutto subito — partire dai componenti più usati e aggiungere nel tempo è una strategia accettabile.
+
+### Passo 5 — Installa il linter nel progetto
+
+Aggiungi al `package.json` del progetto:
+
 ```json
 {
   "scripts": {
@@ -122,87 +208,30 @@ Il linter controlla che non ci siano valori scritti a mano. Si attiva prima di o
 }
 ```
 
-**Se non vuoi farlo a mano:** chiedi a Claude:
-> "Installa il linter dei token nel progetto e configuralo per la fase corrente."
+Per attivazione automatica prima di ogni commit, configura Husky (o un hook Git equivalente) che esegua `npm run check:tokens`. Senza questo passaggio il linter è invocabile manualmente ma non si attiva da solo.
 
-Claude lo aggiunge al package.json, adatta la config alla fase (`explore`/`evolve`/`build`), e opzionalmente aggiunge un pre-commit hook per bloccare i commit con violazioni.
+### Passo 6 — Test di verifica
 
----
+Esegui `npm run check:tokens` da terminale nella cartella del progetto. Verifica che:
+- Il linter parta correttamente senza errori di configurazione
+- Se il progetto ha codice esistente, il linter riporti eventuali violazioni con righe e spiegazioni
 
-## Passo 7 — Prima sessione con Claude
+Se il codice esistente ha violazioni pregresse legittime (es. valori storici che non si possono correggere subito), documenta ciascuna con un commento `// check-disable-line` e una motivazione scritta. Questo è accettabile come debito tecnico dichiarato — non come abitudine.
 
-Avvia Claude Code nella cartella del progetto:
-```
-claude
-```
+### Passo 7 — Prima sessione con Claude
 
-Claude legge automaticamente `CLAUDE.md` e `.claude/modes.md`.
+Avvia Claude Code nella cartella del progetto. Come primo prompt, chiedigli di leggere il setup e fare un recap:
 
-**Come prima richiesta, fatti un check di setup:**
-> "Verifica che il setup sia completo. Dimmi se manca qualcosa, se il linter funziona, se la fase è impostata correttamente. In linguaggio semplice, senza tecnicismi."
+> "Leggi CLAUDE.md, .claude/modes.md, .claude/ds-reference.md. Fammi un recap della configurazione, della fase corrente e di cosa manca per iniziare a lavorare."
 
-Claude ti fa un report rassicurante (o ti dice cosa manca).
+Claude ti risponde confermando (o correggendo) il setup. Da qui sei operativo.
 
-**Da qui in avanti:** leggi `docs/designer-guide.md` per sapere come dirigere Claude efficacemente.
+### Adattamento per altri stack
 
----
+**React puro (senza Next.js):** tutto il framework funziona identico; sostituisci i riferimenti ad "App Router" con la struttura di routing che usi (React Router, TanStack Router, ecc.).
 
-## Adattamento per altri stack
+**Vue / Nuxt:** aggiungi `.vue` ai pattern file del linter (è già previsto). Sostituisci shadcn/ui con shadcn-vue o Radix Vue. I principi (3 modalità, 3 livelli token, Regola Zero) sono identici.
 
-Il framework è ottimizzato per Next.js + Tailwind v4 + shadcn/ui. Se usi altro:
+**Svelte / SvelteKit:** aggiungi `.svelte` ai pattern file del linter. Equivalente di shadcn/ui: shadcn-svelte. Il flusso Figma è identico.
 
-### React puro (senza Next.js)
-- Tutto il resto del framework funziona identico
-- Sostituisci i riferimenti a "App Router" nella spiegazione di struttura routing
-- Il kit shadcn/ui funziona anche senza Next.js
-
-### Vue / Nuxt
-- Il linter funziona su file `.vue` (già configurato)
-- I concetti (3 livelli token, fasi, Regola Zero, Figma workflow) sono tutti validi
-- Sostituisci shadcn/ui con un equivalente Vue (es. shadcn-vue, Radix Vue)
-- Chiedi a Claude: *"Adatta il framework a Vue/Nuxt. Equivalenti consigliati per shadcn?"* — Claude ti guida
-
-### Svelte / SvelteKit
-- Il linter funziona su file `.svelte` (aggiungi `.svelte` nel pattern di `check-tokens.config.json`)
-- Equivalente di shadcn/ui: shadcn-svelte
-- Il flusso Figma è identico
-
-### Altro framework / progetto custom
-- I 3 principi (fasi, 3 livelli token, Regola Zero) sono **agnostic**
-- Il linter è configurabile tramite JSON
-- Chiedi a Claude: *"Adatta il framework al nostro stack [X]. Mantieni le 3 fasi e l'architettura a 3 livelli."*
-
----
-
-## Verifica che tutto funzioni
-
-Dopo il setup, fai questo test rapido:
-
-1. Apri Claude Code nel progetto
-2. Chiedi: *"Qual è il colore di accento del brand secondo il DS? In che fase siamo? Quale source of truth dovrei seguire?"*
-3. Claude dovrebbe risponderti con:
-   - Il token corretto (es. `color.accent.default`) — non un hex
-   - La fase corrente (es. `explore`)
-   - La source of truth corrispondente (es. "il codice in `{{TOKEN_FILE}}`")
-
-Se una di queste risposte è imprecisa o Claude esita, qualcosa nel setup non è a posto. Dì:
-> "Qualcosa non torna. Verifica che CLAUDE.md sia letto correttamente e che modes.md sia popolato."
-
----
-
-## Troubleshooting
-
-### Claude non sembra seguire le regole del framework
-Verifica che `CLAUDE.md` esista nella root (con maiuscole esatte) e che Claude Code sia avviato dalla cartella del progetto. Se hai aggiornato `CLAUDE.md` durante una sessione, chiudi Claude e riaprilo.
-
-### Il linter blocca valori che non dovrebbe
-Apri `scripts/check-tokens.config.json` e controlla che la fase sia quella giusta. Se un caso specifico è legittimo, usa `// check-disable-line` con commento che spiega perché.
-
-### Non so in che fase sono
-Chiedi a Claude: *"In che mode sto lavorando adesso? Quali scope sono attivi?"* — Claude legge `modes.md` e spiega.
-
-### Voglio passare da una fase all'altra
-Non si fa manualmente. Chiedi a Claude: *"Siamo pronti per passare alla fase [X]?"* — Claude esegue la checklist di promozione della fase corrente e ti dice se mancano pezzi.
-
-### Ho bisogno di aiuto tecnico che va oltre il framework
-Chiedi a Claude: *"Preparami un riassunto tecnico di questa situazione per un collega developer."* — Claude ti prepara un documento leggibile in 2 minuti.
+**Altri stack / framework custom:** il linter è configurabile via JSON (`scripts/check-tokens.config.json`). I concetti strutturali (fasi, token a 3 livelli, scope-based model) sono agnostic. Nei casi meno convenzionali, un avvio conversazionale del tipo *"Adatta il framework al nostro stack [X]"* è solitamente più efficace del setup manuale, perché Claude può prendere decisioni contestuali sui dettagli di adattamento.
