@@ -1,0 +1,78 @@
+{
+  "_comment": "Configurazione del token linter per questo progetto. La severità cambia in base al mode attivo (derivato da .claude/modes.md + branch Git corrente).",
+
+  "modeFile": ".claude/modes.md",
+  "_modeFile_comment": "File da cui leggere project_default_mode e active_scopes.",
+
+  "defaultMode": "build",
+  "_defaultMode_comment": "Fallback se modes.md non esiste o non dichiara project_default_mode.",
+
+  "tokenPrefixes": {
+    "_comment": "Prefissi usati nel codice per i token del design system.",
+    "color":      "color.",
+    "primitive":  "primitive.",
+    "typography": "font.",
+    "radius":     "radius.",
+    "border":     "primitive.border."
+  },
+
+  "fontWeightMax": 600,
+  "_fontWeightMax_comment": "Font weight massimo consentito.",
+
+  "severity": {
+    "_comment": "Matrice severità per ogni controllo, in base alla fase. Valori: 'error' | 'warning' | 'off'.",
+    "explore": {
+      "hexColors":         "warning",
+      "fontFamilyLiteral": "warning",
+      "radiusNumeric":     "warning",
+      "borderDecimal":     "error",
+      "transitionAll":     "warning",
+      "fontWeightHigh":    "warning",
+      "primitiveDirect":   "off",
+      "exploreComment":    "off"
+    },
+    "evolve": {
+      "hexColors":         "error",
+      "fontFamilyLiteral": "error",
+      "radiusNumeric":     "error",
+      "borderDecimal":     "error",
+      "transitionAll":     "warning",
+      "fontWeightHigh":    "error",
+      "primitiveDirect":   "warning",
+      "exploreComment":    "warning"
+    },
+    "build": {
+      "hexColors":         "error",
+      "fontFamilyLiteral": "error",
+      "radiusNumeric":     "error",
+      "borderDecimal":     "error",
+      "transitionAll":     "error",
+      "fontWeightHigh":    "error",
+      "primitiveDirect":   "error",
+      "exploreComment":    "error"
+    }
+  },
+
+  "filePatterns": {
+    "include": ["src/**/*.tsx", "src/**/*.ts", "src/**/*.jsx", "src/**/*.js", "src/**/*.vue", "src/**/*.svelte"],
+    "exclude": [
+      "src/**/tokens.ts",
+      "src/**/tokens.js",
+      "src/**/primitives.ts",
+      "src/**/primitives.js",
+      "src/**/*.config.*",
+      "**/*.test.*",
+      "**/*.spec.*"
+    ]
+  },
+
+  "inlineExceptions": {
+    "_comment": "Pattern di stringa che, se presenti sulla riga, la escludono dal controllo. Oltre a check-disable-line.",
+    "patterns": [
+      "borderRadius: \"24px 24px 0 0\""
+    ]
+  },
+
+  "escapeComment": "// check-disable-line",
+  "_escapeComment_comment": "Commento da aggiungere su una riga per escluderla da tutti i controlli. Documentare sempre il motivo."
+}
