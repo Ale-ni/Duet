@@ -253,6 +253,20 @@ Claude gestisce creazione branch, aggiornamento `modes.md`, applicazione regole 
 
 ---
 
+## Chiusura di uno scope in BUILD
+
+Alla chiusura di qualsiasi scope (merge, scarto, rimando), **prima di rimuovere lo scope da `.claude/modes.md`**, Claude esegue il rituale di lessons-promotion sulle candidate raccolte durante lo scope.
+
+Il triage segue `lessons-promotion.md`: 4 criteri (agnostica, universale, non ovvia, ricorrente/costosa) + filtro "cosa non promuovere". Proporzionale alla dimensione:
+
+- **Hotfix**: 30 secondi, domanda rapida "anything notable?"
+- **Scope di porting/A-B/feature**: dialogo strutturato di 3-5 minuti
+- **Migrazioni lunghe**: triage intermedi + triage finale
+
+Le lezioni promosse finiscono in Duet nella categoria corretta. Le specifiche restano nella memoria locale del progetto.
+
+---
+
 ## Riferimenti
 
 - Regole operative: `CLAUDE.md` §5 (fase BUILD), §7 (checklist), §8 (meta-workflow)

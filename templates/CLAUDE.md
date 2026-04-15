@@ -75,9 +75,12 @@ Quando il designer esprime un obiettivo che richiede mode diverso dal default (e
 
 Quando il designer dichiara lo scope concluso (validato/scartato/integrabile):
 1. Claude esegue la **promotion checklist** del mode corrispondente
-2. Propone merge / scarto / trasformazione
-3. Rimuove dallo scope attivo in `modes.md` e aggiorna cronologia
-4. Recap finale
+2. **Triage lessons-promotion** — Claude esamina le candidate raccolte durante lo scope (flaggate in-corso) e applica i 4 criteri (agnostica, universale, non ovvia, ricorrente/costosa) per decidere quali promuovere in Duet. Vedi `docs/lessons-promotion.md`. Proporzionale alla dimensione dello scope.
+3. Propone merge / scarto / trasformazione
+4. Rimuove dallo scope attivo in `modes.md` e aggiorna cronologia
+5. Recap finale
+
+**Flagging in corso (durante lo scope):** quando Claude applica o scopre una tecnica non banale (non derivabile dal codice per pura lettura) chiede al designer *"flag questa come candidata lessons-promotion?"*. Le candidate confermate vengono annotate nella memoria del progetto così da essere facili da ritrovare a chiusura.
 
 ### Pattern d'uso scope-multipli (Pattern 1-7)
 

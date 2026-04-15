@@ -201,6 +201,7 @@ Con tutta la checklist verde:
 3. Ogni PR futura viene sottoposta alla verifica Figma pre-PR
 4. Le deviazioni (se necessarie) richiedono approvazione esplicita e documentata
 5. Claude ti fa un recap scritto della fase completata
+6. **Triage apprendimenti** — Claude esegue il rituale di lessons-promotion sulle candidate raccolte durante lo scope (vedi `lessons-promotion.md`). In EVOLVE le lezioni promuovibili sono tipicamente tecniche di porting, pattern di architettura token, workflow di consolidamento. Dialogo proporzionale alla dimensione dello scope.
 
 ---
 
