@@ -177,6 +177,7 @@ Una volta che hai detto "ok, è giusto":
 3. Il file Figma diventa da questo momento **source of truth**
 4. Ogni futura modifica visiva nasce in Figma, poi va nel codice
 5. Claude ti fa un recap scritto di quanto fatto, che resta nel progetto come memoria
+6. **Triage apprendimenti** — Claude esegue il rituale di lessons-promotion sulle candidate raccolte durante lo scope (vedi `lessons-promotion.md`). Le lezioni agnostiche, universali, non ovvie e ricorrenti vengono promosse in Duet; le altre restano locali. Per scope brevi è una domanda di 30 secondi, per scope strutturati un dialogo di pochi minuti.
 
 ---
 
