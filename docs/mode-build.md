@@ -49,6 +49,8 @@ Esempio concreto:
 
 **Solo dopo** aver costruito questa tabella, Claude scrive o modifica il codice. Mai prima.
 
+> **Trascrizione valori non banali.** Per elementi ruotati, con opacità annidate, o con `lineHeight: AUTO` (e altri valori speciali di tipografia), consultare `figma-to-code-fidelity.md` **prima** di riempire la colonna "Valore Figma" della tabella. La trascrizione letterale senza capire la semantica del dato è una delle cause più comuni di drift visivo sottile.
+
 ### Durante la scrittura
 
 Regole vincolanti:

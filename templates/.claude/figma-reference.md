@@ -103,3 +103,9 @@ Salvare ogni ID verificato in `figma-map.md` — non ridiscovery inutili.
 3. Fix mirato — un'operazione per script
 4. `get_metadata` di verifica → poi `get_screenshot`
 5. Mai ricostruire tutto da zero senza aver identificato la causa
+
+---
+
+## Tecniche di porting Figma→CSS
+
+Per mapping di valori non banali — elementi ruotati (coordinate + transform-origin), opacità compound attraverso override annidati, `lineHeight: AUTO` e altri valori speciali di tipografia, sync Plugin API vs UI durante editing — consultare `Duet/docs/figma-to-code-fidelity.md`.
