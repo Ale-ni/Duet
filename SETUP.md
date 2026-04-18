@@ -226,6 +226,12 @@ Avvia Claude Code nella cartella del progetto. Come primo prompt, chiedigli di l
 
 Claude ti risponde confermando (o correggendo) il setup. Da qui sei operativo.
 
+### Passo 8 (opzionale) — Knowledge Base strutturata
+
+Per progetti che prevedono di crescere oltre le prime settimane, Duet fornisce lo scheletro di una **Knowledge Base** (tassonomia `00-home` → `99-archive`, frontmatter standard per scope/ADR, dashboard con Dataview). È opzionale: progetti piccoli possono restare benissimo sui soli file `.claude/*.md`.
+
+Per adottarla, copia `templates/kb/` di Duet nel tuo progetto come `docs/kb/`. La guida completa (quando adottarla, come mantenerla viva, come migrare da flat notes) è in [`docs/project-knowledge-base.md`](./docs/project-knowledge-base.md).
+
 ### Adattamento per altri stack
 
 **React puro (senza Next.js):** tutto il framework funziona identico; sostituisci i riferimenti ad "App Router" con la struttura di routing che usi (React Router, TanStack Router, ecc.).

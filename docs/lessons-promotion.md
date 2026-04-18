@@ -102,6 +102,7 @@ Anche quando una lezione passa i 4 criteri, filtrare ulteriormente:
 Duet non ha (e non deve avere) un file unico per tutte le lezioni. Ciascuna va nella categoria giusta. Le categorie esistenti oggi:
 
 - `figma-to-code-fidelity.md` — tecniche di porting Figma→CSS, gotchas Plugin API non triviali, mapping valori speciali
+- `project-knowledge-base.md` — tassonomia e manutenzione della Knowledge Base di progetto; separazione regole-operative / conoscenza; dual-access file-tools/Obsidian
 - (futuro) `token-architecture.md` — pattern di organizzazione token a 3 livelli, naming, aliasing
 - (futuro) `workflow-rituals.md` — pratiche operative cross-mode (code review Figma-aware, scope closure, ecc.)
 - (futuro) `ai-collaboration.md` — pattern di prompt, memoria, triage automatico
