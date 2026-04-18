@@ -88,6 +88,7 @@ Ogni scope vive su un branch Git dedicato. Claude riconosce il branch corrente, 
 - **Zero drift in EVOLVE e BUILD:** Figma e codice sempre 1:1, garantito da linter + audit automatici
 - **Rebrand indolore:** cambiare l'identità visiva non significa riscrivere i componenti
 - **Memoria strutturale:** ogni sessione aggiorna file di riferimento — il prossimo che si siede al tavolo parte dal punto giusto, non da zero
+- **Knowledge Base opzionale:** quando il progetto cresce oltre le poche settimane, una KB strutturata (tassonomia `00-home → 99-archive`, frontmatter standard, dual-access file-tools + Obsidian) tiene in ordine scope, ADR, riferimenti DS/Figma e cronologia sessioni. Vedi [`docs/project-knowledge-base.md`](./docs/project-knowledge-base.md)
 - **Zero tecnicismi per il designer:** Claude è istruito a parlare sempre in linguaggio visuale/concettuale, mai gergo
 
 ---
@@ -102,11 +103,16 @@ Duet/
 │
 ├── templates/
 │   ├── CLAUDE.md                ← istruzioni operative per Claude (da personalizzare)
-│   └── .claude/
-│       ├── modes.md             ← mode default + scope attivi del progetto
-│       ├── figma-reference.md   ← gotchas API Figma (universali)
-│       ├── ds-reference.md      ← riferimento design system (3 livelli token)
-│       └── figma-map.md         ← mappa ID Figma verificati (si popola nel tempo)
+│   ├── .claude/
+│   │   ├── modes.md             ← mode default + scope attivi del progetto
+│   │   ├── figma-reference.md   ← gotchas API Figma (universali)
+│   │   ├── ds-reference.md      ← riferimento design system (3 livelli token)
+│   │   └── figma-map.md         ← mappa ID Figma verificati (si popola nel tempo)
+│   └── kb/                      ← scheletro Knowledge Base strutturata (opzionale)
+│       ├── 00-home.md           ← dashboard con query Dataview
+│       ├── 01-foundation/ ... 07-figma/
+│       ├── 99-archive/
+│       └── _templates/          ← scope · ADR · task · session-notes
 │
 ├── scripts/
 │   ├── check-tokens.mjs         ← linter anti-drift (severità variabile per fase)
@@ -118,6 +124,9 @@ Duet/
     ├── mode-build.md            ← guida mode BUILD (produzione)
     ├── advanced-scopes.md       ← 7 pattern scope-multipli (casi reali)
     ├── designer-guide.md        ← come parlare con Claude (per designer)
+    ├── figma-to-code-fidelity.md   ← tecniche di porting Figma↔CSS 1:1
+    ├── lessons-promotion.md     ← rituale per promuovere lezioni dai progetti
+    ├── project-knowledge-base.md   ← tassonomia KB per progetti che crescono
     └── faq.md                   ← domande frequenti
 ```
 

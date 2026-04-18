@@ -450,6 +450,35 @@ Regola confermata dall'utente → proporre aggiornamento al CLAUDE.md → aggior
 
 Hex non bindati o TEXT senza textStyleId: correggerli autonomamente approssimando al token più vicino. Documentare nel recap: nodo, valore originale, token scelto. Eccezioni: distanza RGB >40, scelta semantica non ovvia.
 
+### 8.6 Knowledge Base (se il progetto adotta la KB strutturata)
+
+Se il progetto ha una KB in `docs/kb/` (vault Obsidian-ready, dual-access con file tools o MCP Obsidian), valgono le regole sotto. Altrimenti questa sezione non si applica.
+
+**Inizio sessione:** leggere `docs/kb/00-home.md` — fornisce vista d'insieme (scope attivo, backlog, ADR recenti, chiusi recenti, mappa della KB).
+
+**Struttura standard:**
+- `00-home.md` — dashboard (Dataview + fallback statico)
+- `01-foundation/` — chi/cosa/perché del progetto
+- `02-architecture/` — come è fatto tecnicamente
+- `03-roadmap/` — kanban, horizon, criteri di priorità
+- `04-scopes/` — schede scope: `active/` | `backlog/` | `ideas/` | `closed/`
+- `05-decisions/` — ADR (Architecture Decision Records)
+- `06-design-system/` — token, palette, componenti, illustrazioni, pagina DS Figma
+- `07-figma/` — gotchas Plugin API, workflow import, node ID map, log sessioni
+- `99-archive/` — documenti storici non più vivi
+- `_templates/` — template per nuovi file (scope, ADR, task, session-notes)
+
+**Manutenzione:**
+- Principio confermato dall'utente → Claude propone aggiornamento del file KB pertinente (non solo di CLAUDE.md)
+- Nuovo node ID Figma verificato → aggiornare `docs/kb/07-figma/node-id-map.md`
+- Sessione Figma con decisioni/errori → aggiungere entry in `docs/kb/07-figma/session-log.md`
+- Scope aperto/chiuso → aggiornare `.claude/modes.md` (verità legale) + `docs/kb/04-scopes/active/|closed/` (specchio navigabile)
+- Decisione architetturale → nuovo ADR in `docs/kb/05-decisions/`
+
+**Rapporto KB ↔ CLAUDE.md:** CLAUDE.md contiene regole operative (divieti, vincoli, procedure). La KB contiene conoscenza contestuale (perché, come, quando). CLAUDE.md cita la KB per approfondimenti, non duplica.
+
+Riferimento completo: `docs/project-knowledge-base.md` di Duet.
+
 ---
 
 ## §9. Contesto Prodotto
@@ -472,9 +501,21 @@ Hex non bindati o TEXT senza textStyleId: correggerli autonomamente approssimand
 - Token: `{{TOKEN_FILE}}`
 - Fase corrente: vedi `.claude/modes.md`
 
-> Design System reference: **`.claude/ds-reference.md`**
-> Figma API gotchas e workflow: **`.claude/figma-reference.md`**
-> ID verificati (node, VariableID, textStyleId): **`.claude/figma-map.md`**
 > Fase corrente del progetto: **`.claude/modes.md`**
 > Guide di fase: **`docs/mode-explore.md`**, **`docs/mode-evolve.md`**, **`docs/mode-build.md`**
 > Come parlare con Claude (per designer): **`docs/designer-guide.md`**
+
+**Riferimento DS / Figma — due opzioni in base alla dimensione del progetto:**
+
+- **Progetto piccolo/medio (flat notes):**
+  > Design System reference: **`.claude/ds-reference.md`**
+  > Figma API gotchas e workflow: **`.claude/figma-reference.md`**
+  > ID verificati (node, VariableID, textStyleId): **`.claude/figma-map.md`**
+
+- **Progetto con KB strutturata** (vedi §8.6 e `docs/project-knowledge-base.md` di Duet):
+  > Home dashboard: **`docs/kb/00-home.md`**
+  > Design System: **`docs/kb/06-design-system/`** (typography, palette, components-values, illustrations)
+  > Figma API gotchas e workflow: **`docs/kb/07-figma/`** (plugin-api-gotchas, import-workflow)
+  > ID verificati: **`docs/kb/07-figma/node-id-map.md`**
+
+Scegli l'opzione adatta alla dimensione del progetto. La KB strutturata diventa consigliabile quando `.claude/*.md` supera le 300 righe totali o quando un nuovo contributore impiega >15 minuti a orientarsi.
